@@ -15,7 +15,7 @@ public class MergeSortUsingLL {
             return head;
         }
 
-        // break LL into tow halfes using mid
+        // break LL into two halfes using mid
         Node mid = findMid(head);
         Node left = head;
         Node right = mid.next;
