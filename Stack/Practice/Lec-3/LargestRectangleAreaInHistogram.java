@@ -1,6 +1,6 @@
 import java.util.Stack;
 
-public class LargestRectangleAreaInHistogra {
+public class LargestRectangleAreaInHistogram {
     public static int[] nextSmallerElement(int[] arr) {
         Stack<Integer> st = new Stack<>();
         int ans[] = new int[arr.length];
