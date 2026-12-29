@@ -15,7 +15,7 @@ public class Deque {
         // OverFlow
         // empty case
         // normal flow
-        if ((front == 0 && rear == size - 1) || (rear == (front - 1))) {
+        if ((front == 0 && rear == size - 1) || (front == rear + 1)) {
             throw new RuntimeException("CircluarDQueue Overflow");
         } else if (front == -1 && rear == -1) {
             front++;
@@ -31,13 +31,13 @@ public class Deque {
     }
 
     public void offerFirst(int val) {
-        if ((front == 0 && rear == size - 1) || (rear == (front - 1))) {
+        if ((front == 0 && rear == size - 1) || (front == rear + 1)) {
             throw new RuntimeException("CircluarDQueue Overflow");
         } else if (front == -1 && rear == -1) {
             front++;
             rear++;
             arr[front] = val;
-        } else if (front == 0 && rear != size - 1) {
+        } else if (front == 0) {
             front = size - 1;
             arr[front] = val;
         } else {
@@ -49,8 +49,11 @@ public class Deque {
     public void pollFirst() {
         if (front == -1 && rear == -1) {
             throw new RuntimeException("Queue Underflow");
+        } else if (front == rear) {
+            arr[front] = -1;
+            front = -1;
+            rear = -1;
         } else if (front == size - 1) {
-            // single element
             arr[front] = -1;
             front = 0;
         } else {
@@ -66,18 +69,15 @@ public class Deque {
         if (front == -1 && rear == -1) {
             throw new RuntimeException("Queue Underflow");
         } else if (front == rear) {
-            arr[front] = -1;
+            arr[rear] = -1;
             front = -1;
             rear = -1;
-        } else if (front == size - 1) {
-            arr[front] = -1;
-            front = 0;
         } else if (rear == 0) {
             arr[rear] = -1;
             rear = size - 1;
         } else {
-            arr[front] = -1;
-            front++;
+            arr[rear] = -1;
+            rear--;
         }
     }
 
